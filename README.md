@@ -1,48 +1,50 @@
-# 🚀 ZX Launcher
+# ZXLauncher
 
-**ZX Launcher** es un lanzador personalizado para **Minecraft: Java Edition**, diseñado desde cero en **Java puro** con un enfoque en el rendimiento, la ligereza y una interfaz moderna inspirada en **Material Design 3**. 
+Launcher no oficial de Minecraft Java Edition: cuentas Ely.by u offline, mods de Modrinth y CurseForge, Fabric, Quilt, Forge y NeoForge, Java automático y una interfaz estilo Material 3.
 
-Al no depender de pesados frameworks externos ni motores web (como Electron), ofrece un consumo mínimo de recursos y una ejecución rápida y autocontenida.
+- **Sitio web:** https://kochin-opti.github.io/ZKLAUNCHER-/
+- **Descargas:** https://github.com/KOCHIN-OPTI/ZKLAUNCHER-/releases
 
----
+> Proyecto no oficial. No está afiliado con Mojang ni con Microsoft. Minecraft es una marca de Mojang Synergies AB.
 
-## ✨ Características Principales
+## Contenido del repositorio
 
-* 🎨 **Interfaz Moderna (Material Design 3):** Construida íntegramente sobre Java Swing/AWT personalizado con tarjetas redondeadas, temas visuales, iconos limpios y barras de progreso fluidas.
-* ⚡ **Cero Dependencias Externas:** Cliente HTTP y analizador JSON propios integrados en el núcleo, logrando un archivo ejecutable `.jar` sumamente liviano.
-* 👤 **Gestión Avanzada de Cuentas:** 
-  * Soporte para cuentas **Offline / No-Premium**.
-  * Integración nativa con el sistema de autenticación y skins de **Ely.by**.
-* 📦 **Gestor de Instancias y Versiones:** Aislamiento de perfiles, descarga automática de versiones de Minecraft y gestión de reglas dinámicas y librerías nativas.
-* 🛠️ **Soporte para Mods y OptiFine:** Instalación y administración directa de **OptiFine** y cargadores de mods (*ModLoaders*) desde la interfaz.
-* ☕ **Gestión y Optimización de Java:** Detección/gestión de entornos JVM (`JavaManager`) y optimización automática de argumentos de lanzamiento (`Optimizer`) para mejorar los FPS.
-* 🖥️ **Consola en Vivo:** Registro de eventos y depuración del juego en tiempo real integrada en el launcher.
+```
+ZKLAUNCHER-/
+├── README.md
+├── docs/                      ← el sitio web (GitHub Pages)
+│   ├── index.html
+│   ├── assets/                   capturas
+│   └── .nojekyll
+├── launcher/                  ← el proyecto del launcher (Java)
+│   ├── src/                      código fuente
+│   ├── resources/zx.properties   claves (déjalo vacío en el repo)
+│   ├── lib/                      (opcional) flatlaf.jar
+│   ├── build.sh / build.bat
+│   └── README.md
+└── .github/workflows/release.yml  ← compila y publica zxlauncher.jar al subir una etiqueta
+```
 
----
+## Publicar el sitio (GitHub Pages)
 
-## 💻 Requisitos y Compatibilidad
+1. Sube este contenido a la rama `main`.
+2. En GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch**.
+3. Elige la rama `main` y la carpeta `/docs`, y pulsa **Save**.
+4. En uno o dos minutos el sitio queda en `https://kochin-opti.github.io/ZKLAUNCHER-/`.
 
-| Característica | Detalle |
-| :--- | :--- |
-| **Sistemas Operativos** | Windows, Linux y macOS (Multiplataforma) |
-| **Arquitecturas** | **x64 (64 bits)** recomendada. Compatible con **x86 (32 bits)** para versiones clásicas y **ARM64** mediante JVM nativa. |
-| **Entorno de Ejecución** | Java Runtime Environment (JRE) / JDK 8, 17 o 21 (según la versión de Minecraft a ejecutar). |
+## Publicar una versión del launcher
 
----
+**Con el flujo automático:**
+1. En **Settings → Secrets and variables → Actions** crea (si los tienes) `ELY_CLIENT_ID`, `ELY_CLIENT_SECRET` y `CURSEFORGE_API_KEY`. Si no los creas, el launcher compila igual, pero sin login por navegador de Ely.by ni CurseForge.
+2. Crea una etiqueta: `git tag v1.0 && git push origin v1.0`.
+3. En unos minutos aparece el release con `zxlauncher.jar`, y el botón de descarga del sitio ya apunta a él.
 
-## 🏗️ Estructura del Proyecto
+**A mano:** en **Releases → Draft a new release** sube `zxlauncher.jar` con ese nombre exacto (el botón del sitio descarga `releases/latest/download/zxlauncher.jar`).
 
-El código fuente está organizado de manera modular en tres paquetes principales dentro de `src/zx/launcher/`:
+## Compilar en tu PC
 
-```text
-zxlauncher/
-├── resources/
-│   └── zx.properties         # Propiedades y configuración base
-├── src/zx/launcher/
-│   ├── Main.java             # Punto de entrada de la aplicación
-│   ├── core/                 # Lógica principal (Cuentas, Ely.by, Instalador, Mods, Java, Optimizador)
-│   ├── ui/                   # Componentes gráficos personalizados (Paneles, Botones, Temas M3)
-│   └── util/                 # Utilidades nativas (Cliente HTTP, Parser JSON, Detector de OS)
-├── build.bat                 # Script de compilación para Windows
-├── build.sh                  # Script de compilación para Linux/macOS
-└── manifest.mf               # Manifiesto de empaquetado JAR
+Necesitas un JDK 8 o superior.
+
+    cd launcher
+    ./build.sh          # Linux       (en Windows: build.bat)
+    java -jar dist/zxlauncher.jar
