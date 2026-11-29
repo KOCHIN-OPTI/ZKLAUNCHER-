@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZXLauncher: launcher de Minecraft Java con mods, Ely.by y Java automático</title>
+<meta name="description" content="Launcher no oficial de Minecraft Java Edition. Cuentas Ely.by u offline, mods de Modrinth y CurseForge, Fabric, Quilt, Forge y NeoForge, y Java que se instala solo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%232f6b3f'/%3E%3Cpath d='M18 18h28v7L28 39h18v7H18v-7l18-14H18z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f3f6f1; --surface:#e3ebe0; --surface-2:#d6e2d3; --ink:#14251c; --ink-2:#44594c;
+  --accent:#2f6b3f; --on-accent:#ffffff; --accent-soft:#bfddc4; --sun:#f2c14e; --line:#b9c9b8;
+  --sky:#dbe9d6; --hill-1:#a9c9ae; --hill-2:#7fae89; --hill-3:#4f8a5f;
+  --display: ui-rounded,"SF Pro Rounded","Nunito","Segoe UI Variable Display","Trebuchet MS",system-ui,sans-serif;
+  --body: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0e1712; --surface:#17241c; --surface-2:#1f3025; --ink:#e6efe8; --ink-2:#a8bcae;
+    --accent:#8ad79a; --on-accent:#0b2a14; --accent-soft:#24402d; --sun:#f2c14e; --line:#2c4434;
+    --sky:#13231a; --hill-1:#1c3526; --hill-2:#244530; --hill-3:#2e5a3d;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body);
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:70rem;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
+
+/* ---------- portada ---------- */
+.hero{position:relative;overflow:hidden;background:linear-gradient(var(--bg),var(--sky));padding-top:clamp(2.5rem,7vw,5rem)}
+.hero .wrap{position:relative;z-index:2}
+h1{font-size:clamp(2.8rem,9vw,5.6rem);font-weight:800;letter-spacing:-.03em}
+.lead{max-width:34rem;font-size:clamp(1.1rem,2.4vw,1.35rem);color:var(--ink-2);margin:1rem 0 1.75rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.7rem;border-radius:999px;font:700 1rem var(--display);
+  text-decoration:none;border:2px solid transparent;transition:transform .12s ease,background .12s ease}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.tonal{background:var(--surface-2);color:var(--ink)}
+.btn.tonal:hover{background:var(--accent-soft)}
+.btn svg{width:1.2rem;height:1.2rem}
+.note{margin:.9rem 0 0;font-size:.95rem;color:var(--ink-2)}
+.sun{position:absolute;right:12%;top:3.5rem;width:clamp(2.2rem,6vw,4.4rem);aspect-ratio:1;background:var(--sun);border-radius:6px;z-index:1}
+.sky{position:absolute;inset:auto 0 0 0;height:min(58%,26rem);z-index:1}
+.sky .layer{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--n),1fr);align-items:end}
+.sky i{display:block;height:var(--h);transform-origin:bottom;animation:rise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*14ms)}
+.sky .l0 i{background:var(--hill-1)} .sky .l1 i{background:var(--hill-2)} .sky .l2 i{background:var(--hill-3)}
+@keyframes rise{from{transform:scaleY(0)}}
+.window{position:relative;z-index:2;margin:clamp(2rem,5vw,3.5rem) auto 0;max-width:62rem;border-radius:1.75rem 1.75rem 0 0;overflow:hidden;
+  background:var(--surface);border:2px solid var(--line);border-bottom:0}
+.window .bar{display:flex;gap:.45rem;padding:.8rem 1rem;background:var(--surface-2)}
+.window .bar span{width:.8rem;height:.8rem;border-radius:50%;background:var(--line)}
+.window img{display:block;width:100%;height:auto}
+
+/* ---------- secciones ---------- */
+section{padding:clamp(3rem,8vw,5.5rem) 0}
+h2{font-size:clamp(1.9rem,5vw,3rem);font-weight:800;letter-spacing:-.02em;margin-bottom:.6rem}
+.sub{max-width:38rem;color:var(--ink-2);margin:0 0 2.25rem}
+.shots{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}
+.shots figure{margin:0}
+.shots img{width:100%;height:auto;display:block;border-radius:1.25rem;border:2px solid var(--line)}
+.shots figcaption{margin-top:.6rem;color:var(--ink-2);font-size:.97rem}
+.band{background:var(--surface)}
+dl{margin:0;display:grid;gap:0;grid-template-columns:minmax(0,15rem) 1fr;max-width:60rem}
+dt{font:800 1.15rem var(--display);padding:1.15rem 1.5rem 1.15rem 0;border-top:2px solid var(--line)}
+dd{margin:0;padding:1.15rem 0;border-top:2px solid var(--line);color:var(--ink-2)}
+dl>:nth-last-child(-n+2){border-bottom:2px solid var(--line)}
+@media (max-width:42rem){dl{grid-template-columns:1fr}dt{padding-bottom:.2rem}dd{border-top:0;padding-top:0}dl>:nth-last-child(2){border-bottom:0}}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:1rem;counter-reset:s;max-width:44rem}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:3rem 1fr;gap:1rem;align-items:start}
+ol.steps li::before{content:counter(s);display:grid;place-items:center;width:3rem;height:3rem;border-radius:1rem;background:var(--accent);color:var(--on-accent);font:800 1.3rem var(--display)}
+ol.steps b{font-family:var(--display)}
+code{font:600 .92em ui-monospace,"Cascadia Mono",Menlo,monospace;background:var(--surface-2);padding:.1em .4em;border-radius:.4em}
+.limits{max-width:44rem;padding-left:1.2rem}
+.limits li{margin:.5rem 0}
+footer{border-top:2px solid var(--line);padding:2rem 0 3rem;color:var(--ink-2);font-size:.95rem}
+footer .wrap{display:grid;gap:.5rem}
+@media (prefers-reduced-motion:reduce){.sky i{animation:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="sky" id="sky" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1>ZXLauncher</h1>
+    <p class="lead">Un launcher de Minecraft Java Edition fácil de usar, con mods de Modrinth y CurseForge, cuentas Ely.by u offline y Java que se instala solo.</p>
+    <div class="actions">
+      <a class="btn primary" id="dl" href="https://github.com/KOCHIN-OPTI/ZKLAUNCHER-/releases/latest/download/zxlauncher.jar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
+        Descargar zxlauncher.jar
+      </a>
+      <a class="btn tonal" href="https://github.com/KOCHIN-OPTI/ZKLAUNCHER-/releases">Todas las versiones</a>
+      <a class="btn tonal" href="https://github.com/KOCHIN-OPTI/ZKLAUNCHER-">Código en GitHub</a>
+    </div>
+    <p class="note" id="ver">Funciona en Windows y Linux. Necesitas Java 8 o superior para abrirlo.</p>
+    <div class="window">
+      <div class="bar" aria-hidden="true"><span></span><span></span><span></span></div>
+      <img src="assets/captura-jugar.png" alt="Pantalla principal de ZXLauncher: barra lateral con tu cuenta, un paisaje de bloques, el selector de instalación y el botón Jugar." width="1100" height="700">
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <h2>Así se ve</h2>
+      <p class="sub">Pocas pantallas y ya sabes usarlo: jugar, cambiar de cuenta, instalar mods y configurar cada instalación.</p>
+      <div class="shots">
+        <figure><img src="assets/captura-cuentas.png" alt="Menú de cuentas con la cara de la skin de cada jugador, inicio de sesión con Ely.by y cuenta offline" loading="lazy" style="max-width:21rem"><figcaption>Cambia, agrega o elimina cuentas. Tu foto de perfil es la cara de tu skin.</figcaption></figure>
+        <figure><img src="assets/captura-mods.png" alt="Pestaña Mods con iconos, filtros de cargador y botón Instalar" loading="lazy"><figcaption>Mods con iconos y filtros por cargador y versión.</figcaption></figure>
+        <figure><img src="assets/captura-instalaciones.png" alt="Pestaña Instalaciones con versión, cargador, memoria RAM y perfil de rendimiento" loading="lazy"><figcaption>Cada instalación tiene su propia memoria RAM, Java y cargador.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Qué incluye</h2>
+      <p class="sub">Lo necesario para jugar sin pelearte con archivos ni configuraciones.</p>
+      <dl>
+        <dt>Cuentas</dt><dd>Entra con Ely.by para ver tu skin dentro del juego, o juega con una cuenta offline. Puedes agregar, cambiar y eliminar cuentas, y tu foto de perfil es la cara de tu skin.</dd>
+        <dt>Mods</dt><dd>Busca en Modrinth y CurseForge, elige Fabric, Quilt, Forge o NeoForge e instala con un clic. Las dependencias obligatorias se instalan solas.</dd>
+        <dt>Cargadores</dt><dd>Fabric, Quilt, Forge y NeoForge se instalan desde el propio launcher. OptiFine se instala con Forge o en Vanilla, con ayuda del instalador oficial.</dd>
+        <dt>Java automático</dt><dd>Descarga el Java que pide cada versión de Minecraft, sin que tengas que buscarlo.</dd>
+        <dt>Rendimiento</dt><dd>RAM sugerida según tu equipo, ajustes de la JVM para PCs lentas y la opción de instalar mods de rendimiento como Sodium, Lithium y FerriteCore.</dd>
+        <dt>Instalaciones separadas</dt><dd>Cada una guarda sus mundos, mods y memoria por separado. El botón Jugar se convierte en Cancelar o Detener cuando lo necesitas.</dd>
+        <dt>Portadas por versión</dt><dd>Importa tus propias imágenes (una carpeta por rango de versiones) y la pantalla principal muestra la portada de la versión que vas a jugar. El launcher no incluye arte de Mojang.</dd>
+        <dt>Se actualiza solo</dt><dd>Cuando sale una versión nueva, el launcher te avisa y se reemplaza a sí mismo con un clic, sin volver a descargar nada.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Cómo empezar</h2>
+      <p class="sub">Tarda un par de minutos.</p>
+      <ol class="steps">
+        <li><div><b>Descarga el archivo.</b> Pulsa «Descargar zxlauncher.jar» y guárdalo en una carpeta propia.</div></li>
+        <li><div><b>Ábrelo.</b> En Windows, doble clic. En Linux, <code>java -jar zxlauncher.jar</code>.</div></li>
+        <li><div><b>Agrega tu cuenta y juega.</b> Toca tu cuenta arriba a la izquierda, elige Ely.by u offline y pulsa Jugar.</div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Lo que conviene saber</h2>
+      <ul class="limits">
+        <li>En Windows 7, 8 y en equipos de 32 bits solo funcionan las versiones de Minecraft hasta la 1.16.5, porque no existe Java más nuevo para esos sistemas.</li>
+        <li>OptiFine no se puede descargar automáticamente por su licencia: el launcher abre su página oficial y tú eliges el archivo.</li>
+        <li>Algunos mods de CurseForge no se pueden bajar desde launchers; en ese caso verás el enlace para descargarlos a mano.</li>
+        <li>Con una cuenta offline ves la skin por defecto dentro del juego; la skin propia funciona con Ely.by.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>ZXLauncher es un proyecto no oficial. No está afiliado con Mojang ni con Microsoft. Minecraft es una marca de Mojang Synergies AB.</div>
+    <div>El juego se descarga desde los servidores oficiales de Mojang en tu equipo. Mods de Modrinth y CurseForge, Java de Eclipse Temurin.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Paisaje de bloques: se levanta una sola vez al cargar la página.
+  var sky=document.getElementById('sky'), n=48;
+  for(var layer=0;layer<3;layer++){
+    var l=document.createElement('div'); l.className='layer l'+layer; l.style.setProperty('--n',n);
+    var amp=0.34+0.1*layer, base=0.30+0.14*layer;
+    for(var i=0;i<n;i++){
+      var noise=Math.sin(i*0.33+layer*2.1)*0.5+Math.sin(i*0.11+layer)*0.5;
+      var h=Math.round((base+amp*(noise*0.5+0.5))*100);
+      var b=document.createElement('i'); b.style.setProperty('--h',Math.min(100,Math.max(12,h))+'%'); b.style.setProperty('--i',i+layer*6);
+      l.appendChild(b);
+    }
+    sky.appendChild(l);
+  }
+  // Muestra la última versión publicada, si existe.
+  try{
+    fetch('https://api.github.com/repos/KOCHIN-OPTI/ZKLAUNCHER-/releases/latest').then(function(r){return r.ok?r.json():null}).then(function(j){
+      if(j&&j.tag_name){document.getElementById('ver').textContent='Última versión: '+j.tag_name+'. Funciona en Windows y Linux; necesitas Java 8 o superior para abrirlo.';}
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
