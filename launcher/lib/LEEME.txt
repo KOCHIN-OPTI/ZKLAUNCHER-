@@ -1,2 +1,0 @@
-Opcional: pon aquí flatlaf.jar (FlatLaf 3.x, compatible con Java 8) para tener el tema oscuro moderno.
-Sin este archivo ZXLauncher usa un tema Nimbus oscuro propio y funciona igual.

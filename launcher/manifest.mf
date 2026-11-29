@@ -1,4 +1,0 @@
-Main-Class: zx.launcher.Main
-Class-Path: lib/flatlaf.jar
-Implementation-Title: ZXLauncher
-Implementation-Version: 1.0
