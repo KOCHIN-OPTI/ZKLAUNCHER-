@@ -3,132 +3,156 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ZXLauncher — Beta v1.2.0 y Release v1.1.1</title>
-<meta name="description" content="Conoce ZXLauncher: prueba la Beta v1.2.0 o descarga la Release v1.1.0. Launcher no oficial de Minecraft Java Edition.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%232f6b3f'/%3E%3Cpath d='M18 18h28v7L28 39h18v7H18v-7l18-14H18z' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#101329">
+<title>ZXLauncher — Beta y Release v1.1.1</title>
+<meta name="description" content="Conoce ZXLauncher: prueba la Beta o descarga la Release v1.1.1. Launcher no oficial de Minecraft Java Edition.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23a45cff'/%3E%3Cpath d='M18 18h28v7L28 39h18v7H18v-7l18-14H18z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f3f6f1; --surface:#e3ebe0; --surface-2:#d6e2d3; --ink:#14251c; --ink-2:#44594c;
-  --accent:#2f6b3f; --on-accent:#ffffff; --accent-soft:#bfddc4; --sun:#f2c14e; --line:#b9c9b8;
-  --sky:#dbe9d6; --hill-1:#a9c9ae; --hill-2:#7fae89; --hill-3:#4f8a5f;
-  --display: ui-rounded,"SF Pro Rounded","Nunito","Segoe UI Variable Display","Trebuchet MS",system-ui,sans-serif;
-  --body: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-}
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#0e1712; --surface:#17241c; --surface-2:#1f3025; --ink:#e6efe8; --ink-2:#a8bcae;
-    --accent:#8ad79a; --on-accent:#0b2a14; --accent-soft:#24402d; --sun:#f2c14e; --line:#2c4434;
-    --sky:#13231a; --hill-1:#1c3526; --hill-2:#244530; --hill-3:#2e5a3d;
-  }
+  --bg:#0d1020; --surface:#171b32; --surface-2:#252c4a; --ink:#f5f3ff; --ink-2:#b6b7d1;
+  --accent:#a45cff; --on-accent:#ffffff; --accent-soft:#2b1d52; --sun:#4de4ff; --line:#39446c;
+  --sky:#1b1638; --hill-1:#181e3a; --hill-2:#221c47; --hill-3:#2e225c;
+  --pixel:"Press Start 2P",monospace;
+  --body:"Silkscreen",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-padding-top:1rem}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body);
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,#34226a 0,transparent 46%),var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body);
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
 .wrap{max-width:70rem;margin:0 auto;padding:0 1.25rem}
-h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
+h1,h2,h3{font-family:var(--pixel);line-height:1.45;margin:0}
+
+/* ---------- cabecera ---------- */
+header.topbar{position:sticky;top:0;z-index:10;background:#0d1020ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:70px;flex-wrap:wrap}
+.brand{font:.75rem var(--pixel);text-decoration:none;color:var(--sun)}
+.nav-links{display:flex;gap:18px;flex-wrap:wrap}
+.nav-links a{font-size:.9rem;color:var(--ink-2);text-decoration:none}
+.nav-links a:hover{color:var(--ink)}
 
 /* ---------- portada ---------- */
-.hero{position:relative;overflow:hidden;background:linear-gradient(var(--bg),var(--sky));padding-top:clamp(2.5rem,7vw,5rem)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#11152c,#24154a 55%,#11152c);padding-top:clamp(2.5rem,7vw,5rem)}
 .hero .wrap{position:relative;z-index:2}
-h1{font-size:clamp(2.8rem,9vw,5.6rem);font-weight:800;letter-spacing:-.03em}
-.lead{max-width:34rem;font-size:clamp(1.1rem,2.4vw,1.35rem);color:var(--ink-2);margin:1rem 0 1.75rem}
+.eyebrow{font:.65rem/1.8 var(--pixel);color:var(--sun);margin-bottom:.75rem}
+h1{font-size:clamp(1.65rem,4.5vw,3.1rem);letter-spacing:-.02em}
+.lead{max-width:36rem;font-size:clamp(1rem,2.1vw,1.2rem);color:var(--ink-2);margin:1rem 0 1.75rem}
 .actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
-.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.7rem;border-radius:999px;font:700 1rem var(--display);
-  text-decoration:none;border:2px solid transparent;transition:transform .12s ease,background .12s ease}
-.btn:active{transform:scale(.97)}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.35rem;border-radius:8px;font:700 .65rem/1.7 var(--pixel);
+  text-decoration:none;border:1px solid transparent;box-shadow:0 5px 0 #0007;transition:transform .12s ease,background .12s ease,filter .12s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(1px)}
 .btn.primary{background:var(--accent);color:var(--on-accent)}
 .btn.primary:hover{filter:brightness(1.08)}
-.btn.tonal{background:var(--surface-2);color:var(--ink)}
+.btn.tonal{background:var(--surface-2);color:var(--ink);border-color:#64709a}
 .btn.tonal:hover{background:var(--accent-soft)}
-.btn svg{width:1.2rem;height:1.2rem}
-.note{margin:.9rem 0 0;font-size:.95rem;color:var(--ink-2)}
-.sun{position:absolute;right:12%;top:3.5rem;width:clamp(2.2rem,6vw,4.4rem);aspect-ratio:1;background:var(--sun);border-radius:6px;z-index:1}
+.btn.cyan{background:var(--sun);color:#071a29}
+.btn.cyan:hover{filter:brightness(1.06)}
+.note{margin:.9rem 0 0;font-size:.92rem;color:var(--ink-2)}
+.sun{position:absolute;right:12%;top:3.5rem;width:clamp(2.2rem,6vw,4.4rem);aspect-ratio:1;background:var(--sun);border-radius:6px;box-shadow:0 0 28px #4de4ff66;z-index:1}
 .sky{position:absolute;inset:auto 0 0 0;height:min(58%,26rem);z-index:1}
 .sky .layer{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--n),1fr);align-items:end}
 .sky i{display:block;height:var(--h);transform-origin:bottom;animation:rise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*14ms)}
 .sky .l0 i{background:var(--hill-1)} .sky .l1 i{background:var(--hill-2)} .sky .l2 i{background:var(--hill-3)}
 @keyframes rise{from{transform:scaleY(0)}}
-.window{position:relative;z-index:2;margin:clamp(2rem,5vw,3.5rem) auto 0;max-width:62rem;border-radius:1.75rem 1.75rem 0 0;overflow:hidden;
-  background:var(--surface);border:2px solid var(--line);border-bottom:0}
-.window .bar{display:flex;gap:.45rem;padding:.8rem 1rem;background:var(--surface-2)}
-.window .bar span{width:.8rem;height:.8rem;border-radius:50%;background:var(--line)}
+.window{position:relative;z-index:2;margin:clamp(2rem,5vw,3.5rem) auto 0;max-width:62rem;border-radius:15px 15px 0 0;overflow:hidden;
+  background:linear-gradient(145deg,#202441,#13182b);border:1px solid var(--line);border-bottom:0}
+.window .bar{display:flex;gap:.45rem;padding:.8rem 1rem;background:var(--surface);border-bottom:1px solid var(--line)}
+.window .bar span{width:.8rem;height:.8rem;border-radius:50%;background:#64709a}
 .window img{display:block;width:100%;height:auto}
 
 /* ---------- versiones ---------- */
-.version-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem;margin:1.5rem 0 0}
-.version-card{background:var(--surface);border:2px solid var(--line);border-radius:1.25rem;padding:1.35rem;display:flex;flex-direction:column;gap:.65rem}
-.version-card.beta{border-color:var(--accent)}
+.version-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1.25rem;margin:1.5rem 0 0}
+.version-card{background:linear-gradient(145deg,#202441,#13182b);border:1px solid var(--line);border-radius:15px;padding:1.35rem;display:flex;flex-direction:column;gap:.75rem}
+.version-card.beta{border-color:#9d69f2}
 .version-top{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
-.pill{display:inline-flex;align-items:center;border-radius:999px;padding:.25rem .7rem;font-size:.78rem;font-weight:800;letter-spacing:.04em;background:var(--surface-2);color:var(--ink)}
-.pill.beta{background:var(--accent);color:var(--on-accent)}
-.version-card p{margin:0;color:var(--ink-2)}
+.pill{display:inline-flex;align-items:center;border-radius:6px;padding:.3rem .65rem;font:.58rem/1.4 var(--pixel);background:var(--surface-2);color:#ffb7c4;border:1px solid #e94c6d}
+.pill.beta{background:var(--accent-soft);color:#e5cfff;border-color:#9d69f2}
+.version-card p{margin:0;color:var(--ink-2);font-size:.95rem}
 .version-card .btn{align-self:flex-start;margin-top:.35rem}
-.version-card h3{font-size:1.55rem}
-.release-note{font-size:.9rem;color:var(--ink-2);margin:.5rem 0 0}
+.version-card h3{font-size:1.1rem;color:#c9a3ff}
+.version-card:not(.beta) h3{color:#ff91a5}
+
 /* ---------- secciones ---------- */
 section{padding:clamp(3rem,8vw,5.5rem) 0}
-h2{font-size:clamp(1.9rem,5vw,3rem);font-weight:800;letter-spacing:-.02em;margin-bottom:.6rem}
-.sub{max-width:38rem;color:var(--ink-2);margin:0 0 2.25rem}
+h2{font-size:clamp(1.2rem,3vw,1.8rem);letter-spacing:-.01em;margin-bottom:.75rem}
+.sub{max-width:40rem;color:var(--ink-2);margin:0 0 2.25rem}
 .shots{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}
-.shots figure{margin:0}
-.shots img{width:100%;height:auto;display:block;border-radius:1.25rem;border:2px solid var(--line)}
-.shots figcaption{margin-top:.6rem;color:var(--ink-2);font-size:.97rem}
-.band{background:var(--surface)}
+.shots figure{margin:0;background:var(--surface);padding:10px;border:1px solid var(--line);border-radius:12px}
+.shots img{width:100%;height:auto;display:block;border-radius:8px}
+.shots figcaption{margin-top:.65rem;color:var(--ink-2);font-size:.92rem;padding:0 .25rem}
+.band{background:#12162b;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 dl{margin:0;display:grid;gap:0;grid-template-columns:minmax(0,15rem) 1fr;max-width:60rem}
-dt{font:800 1.15rem var(--display);padding:1.15rem 1.5rem 1.15rem 0;border-top:2px solid var(--line)}
-dd{margin:0;padding:1.15rem 0;border-top:2px solid var(--line);color:var(--ink-2)}
-dl>:nth-last-child(-n+2){border-bottom:2px solid var(--line)}
-@media (max-width:42rem){dl{grid-template-columns:1fr}dt{padding-bottom:.2rem}dd{border-top:0;padding-top:0}dl>:nth-last-child(2){border-bottom:0}}
+dt{font:700 .8rem/1.6 var(--pixel);color:var(--sun);padding:1.15rem 1.5rem 1.15rem 0;border-top:1px solid var(--line)}
+dd{margin:0;padding:1.15rem 0;border-top:1px solid var(--line);color:var(--ink-2)}
+dl>:nth-last-child(-n+2){border-bottom:1px solid var(--line)}
+@media (max-width:42rem){dl{grid-template-columns:1fr}dt{padding-bottom:.25rem}dd{border-top:0;padding-top:0}dl>:nth-last-child(2){border-bottom:0}}
 ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:1rem;counter-reset:s;max-width:44rem}
-ol.steps li{counter-increment:s;display:grid;grid-template-columns:3rem 1fr;gap:1rem;align-items:start}
-ol.steps li::before{content:counter(s);display:grid;place-items:center;width:3rem;height:3rem;border-radius:1rem;background:var(--accent);color:var(--on-accent);font:800 1.3rem var(--display)}
-ol.steps b{font-family:var(--display)}
-code{font:600 .92em ui-monospace,"Cascadia Mono",Menlo,monospace;background:var(--surface-2);padding:.1em .4em;border-radius:.4em}
-.limits{max-width:44rem;padding-left:1.2rem}
-.limits li{margin:.5rem 0}
-footer{border-top:2px solid var(--line);padding:2rem 0 3rem;color:var(--ink-2);font-size:.95rem}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:3rem 1fr;gap:1rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem}
+ol.steps li::before{content:counter(s);display:grid;place-items:center;width:3rem;height:3rem;border-radius:8px;background:var(--accent);color:var(--on-accent);font:700 1rem var(--pixel);box-shadow:0 4px 0 #0007}
+ol.steps b{font-family:var(--pixel);font-size:.75rem;color:var(--ink);display:block;margin-bottom:.35rem}
+code{font:700 .88em var(--body);color:var(--sun);background:var(--surface-2);padding:.15em .45em;border-radius:6px}
+.limits{max-width:44rem;padding-left:1.2rem;color:var(--ink-2)}
+.limits li{margin:.55rem 0}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--ink-2);font-size:.9rem;background:#0b0e1c}
 footer .wrap{display:grid;gap:.5rem}
 @media (prefers-reduced-motion:reduce){.sky i{animation:none}.btn{transition:none}}
 </style>
 </head>
-<body>
+<body id="top">
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="#top">▣ ZXLAUNCHER</a>
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#versiones">Versiones</a>
+      <a href="#capturas">Capturas</a>
+      <a href="#incluye">Qué incluye</a>
+      <a href="#empezar">Cómo empezar</a>
+    </nav>
+  </div>
+</header>
+
 <header class="hero">
   <div class="sun" aria-hidden="true"></div>
   <div class="sky" id="sky" aria-hidden="true"></div>
   <div class="wrap">
+    <div class="eyebrow">MINECRAFT JAVA EDITION · LAUNCHER NO OFICIAL</div>
     <h1>ZXLauncher</h1>
-    <p class="lead">Tu launcher de Minecraft Java Edition. Elegí entre probar las novedades de la Beta v1.2.0 o descargar la Release v1.1.1.</p>
+    <p class="lead">Tu launcher de Minecraft Java Edition. Elegí entre probar las novedades de la Beta o descargar la Release v1.1.1.</p>
     <div class="version-grid" aria-label="Versiones de ZXLauncher">
       <article class="version-card beta">
         <div class="version-top"><span class="pill beta">BETA · EN PRUEBAS</span><span aria-hidden="true">🚀</span></div>
-        <h3>v1.2.0-beta</h3>
-        <p>La versión de desarrollo más reciente. Puede contener errores y cambios pendientes.</p>
-        <a class="btn primary" href="https://github.com/KOCHIN-OPTI/ZKLAUNCHER-/releases/download/ZKLAUNCHER-BETA/ZXLauncher-1.2.0-beta.jar">Descargar Beta v1.2.0</a>
+        <h3>v1.2.1-beta</h3>
+        <p>Incluye portadas por versión dentro del .jar, diálogos y controles unificados al tema. Puede contener errores y cambios pendientes.</p>
+        <a class="btn primary" href="https://github.com/KOCHIN-OPTI/ZKLAUNCHER-/releases/download/ZKLAUNCHER-BETA/zxlauncher-1.2.1-beta.jar">Descargar Beta</a>
       </article>
       <article class="version-card">
         <div class="version-top"><span class="pill">RELEASE</span><span aria-hidden="true">✓</span></div>
         <h3>v1.1.1</h3>
         <p>La versión publicada anterior, para quienes prefieren la release estable disponible.</p>
-        <a class="btn tonal" href="https://github.com/KOCHIN-OPTI/ZKLAUNCHER-/releases/download/ZKLAUNCHER/zxlauncher-1.1.1-stable.jar">Descargar Release v1.1.0</a>
+        <a class="btn tonal" href="https://github.com/KOCHIN-OPTI/ZKLAUNCHER-/releases/download/ZKLAUNCHER/zxlauncher-1.1.1-stable.jar">Descargar Release v1.1.1</a>
       </article>
     </div>
     <div class="actions" style="margin-top:1rem">
+      <a class="btn cyan" href="https://www.java.com/en/download/manual.jsp" target="_blank" rel="noopener">Descargar java 8 ↗</a>
+      <a class="btn primary" href="https://ely.by/" target="_blank" rel="noopener">iniciar sesion en ely ↗</a>
+      <a class="btn tonal" href="https://optifine.net/downloads" target="_blank" rel="noopener">Descargar optifine ↗</a>
       <a class="btn tonal" href="https://github.com/KOCHIN-OPTI/ZKLAUNCHER-/releases">Todas las versiones</a>
       <a class="btn tonal" href="https://github.com/KOCHIN-OPTI/ZKLAUNCHER-">Código en GitHub</a>
     </div>
     <p class="note" id="ver">Funciona en Windows y Linux. Necesitas Java 8 o superior para abrirlo. La Beta es una versión de prueba y puede presentar fallos.</p>
     <div class="window">
       <div class="bar" aria-hidden="true"><span></span><span></span><span></span></div>
-      <img src="assets/captura-jugar.png" alt="Pantalla principal de ZXLauncher: barra lateral con tu cuenta, un paisaje de bloques, el selector de instalación y el botón Jugar." width="1100" height="700">
+      <img src="assets/captura-jugar.png" alt="Pantalla principal de ZXLauncher: barra lateral con tu cuenta, portada de versión o paisaje de bloques, selector de instalación y botón Jugar." width="1100" height="700">
     </div>
   </div>
 </header>
 
 <main>
-  <section>
+  <section id="capturas">
     <div class="wrap">
       <h2>Así se ve</h2>
       <p class="sub">Pocas pantallas y ya sabes usarlo: jugar, cambiar de cuenta, instalar mods y configurar cada instalación.</p>
@@ -140,7 +164,7 @@ footer .wrap{display:grid;gap:.5rem}
     </div>
   </section>
 
-  <section class="band">
+  <section id="incluye" class="band">
     <div class="wrap">
       <h2>Qué incluye</h2>
       <p class="sub">Lo necesario para jugar sin pelearte con archivos ni configuraciones.</p>
@@ -151,18 +175,19 @@ footer .wrap{display:grid;gap:.5rem}
         <dt>Java automático</dt><dd>Descarga el Java que pide cada versión de Minecraft, sin que tengas que buscarlo.</dd>
         <dt>Rendimiento</dt><dd>RAM sugerida según tu equipo, ajustes de la JVM para PCs lentas y la opción de instalar mods de rendimiento como Sodium, Lithium y FerriteCore.</dd>
         <dt>Instalaciones separadas</dt><dd>Cada una guarda sus mundos, mods y memoria por separado. El botón Jugar se convierte en Cancelar o Detener cuando lo necesitas.</dd>
-        <dt>Portadas por versión</dt><dd>Importa tus propias imágenes (una carpeta por rango de versiones) y la pantalla principal muestra la portada de la versión que vas a jugar. El launcher no incluye arte de Mojang.</dd>
+        <dt>Portadas por versión</dt><dd>Vienen integradas dentro del .jar para mostrarse según la versión seleccionada, y también puedes importar o usar portadas externas.</dd>
+        <dt>Interfaz unificada</dt><dd>Ventana, diálogos y controles (casillas, campos y selector de RAM) ajustados para mantener el mismo aspecto en todo el launcher.</dd>
         <dt>Se actualiza solo</dt><dd>Cuando sale una versión nueva, el launcher te avisa y se reemplaza a sí mismo con un clic, sin volver a descargar nada.</dd>
       </dl>
     </div>
   </section>
 
-  <section>
+  <section id="empezar">
     <div class="wrap">
       <h2>Cómo empezar</h2>
       <p class="sub">Tarda un par de minutos.</p>
       <ol class="steps">
-        <li><div><b>Elegí una versión.</b> Descarga la Beta v1.2.0 para probar novedades o la Release v1.1.1 si preferís la versión publicada anterior.</div></li>
+        <li><div><b>Elegí una versión.</b> Descarga la Beta para probar las novedades o la Release v1.1.1 si preferís la versión publicada anterior.</div></li>
         <li><div><b>Ábrelo.</b> En Windows, doble clic. En Linux, ejecuta <code>java -jar nombre-del-archivo.jar</code>.</div></li>
         <li><div><b>Agrega tu cuenta y juega.</b> Toca tu cuenta arriba a la izquierda, elige Ely.by u offline y pulsa Jugar.</div></li>
       </ol>
@@ -204,7 +229,6 @@ footer .wrap{display:grid;gap:.5rem}
     }
     sky.appendChild(l);
   }
-  // Las versiones Beta y Release se muestran de forma explícita en la portada.
 })();
 </script>
 </body>
