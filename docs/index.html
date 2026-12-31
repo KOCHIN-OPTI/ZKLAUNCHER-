@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ZXLauncher 2.0 · Blackstone Edition</title>
+  <meta name="description" content="Launcher no oficial de Minecraft Java con instalaciones, mods de Modrinth, importación/exportación de modpacks y cuentas Ely.by. Descarga la Blackstone Edition.">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07060a;
+      --surface: rgba(24, 18, 30, 0.78);
+      --surface-2: rgba(34, 24, 42, 0.92);
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(210, 47, 59, 0.45);
+      --red: #d22f3b;
+      --red-soft: #ff5c67;
+      --gold: #f0bd4f;
+      --purple: #9d5cff;
+      --text: #f7f3f7;
+      --muted: #b4a7ba;
+      --max: 1160px;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(860px 460px at 14% 0%, rgba(157, 92, 255, 0.14), transparent 60%),
+        radial-gradient(780px 420px at 86% 6%, rgba(210, 47, 59, 0.14), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font: 400 15px/1.55 'Figtree', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    .wrap { width: min(var(--max), 92%); margin: 0 auto; }
+
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      background: rgba(14, 11, 18, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      width: min(var(--max), 92%);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-left { display: flex; align-items: center; gap: 22px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 15px; color: var(--gold); }
+    .brand img { width: 22px; height: 22px; border-radius: 5px; image-rendering: pixelated; }
+
+    nav.links { display: flex; align-items: center; gap: 18px; font-size: 13.5px; color: var(--muted); }
+    nav.links a:hover { color: var(--text); }
+
+    .nav-right { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+    .btn-sm {
+      height: 31px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+    .btn-sm:hover { border-color: var(--line-strong); background: var(--surface-2); }
+    .btn-sm.crimson {
+      background: linear-gradient(135deg, var(--red), #9e1b26);
+      border-color: rgba(255, 110, 120, 0.45);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .dropdown { position: relative; }
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 224px;
+      padding: 6px;
+      border-radius: 10px;
+      background: rgba(16, 12, 22, 0.96);
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 90;
+    }
+    .dropdown:hover .dropdown-menu,
+    .dropdown:focus-within .dropdown-menu,
+    .dropdown.open .dropdown-menu { display: flex; }
+    .dropdown-menu a {
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-size: 13px;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .dropdown-menu a span { font-size: 11px; color: var(--gold); font-family: 'JetBrains Mono', monospace; }
+    .dropdown-menu a:hover { background: var(--surface-2); color: var(--gold); }
+
+    .hero {
+      position: relative;
+      min-height: 510px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(620px 320px at 78% 35%, rgba(157, 92, 255, 0.14), transparent 65%),
+        linear-gradient(90deg, rgba(7, 6, 10, 0.95) 0%, rgba(7, 6, 10, 0.78) 56%, rgba(7, 6, 10, 0.42) 100%),
+        url('https://raw.githubusercontent.com/KOCHIN-OPTI/ZKLAUNCHER-/main/Covers/welcome/welcome-2.0.0-beta.png') center/cover no-repeat;
+      opacity: 0.82;
+    }
+
+    .hero-inner { position: relative; z-index: 2; max-width: 560px; padding: 68px 0; }
+    .hero-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(240, 189, 79, 0.12);
+      border: 1px solid rgba(240, 189, 79, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero-head { display: flex; align-items: center; gap: 13px; margin-bottom: 10px; }
+    .hero-head img { width: 44px; height: 44px; border-radius: 9px; image-rendering: pixelated; }
+    h1 { font-size: clamp(36px, 5vw, 52px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; color: #fff; }
+    .hero-sub { color: #ede5f2; font-size: 15.5px; margin-bottom: 8px; }
+    .hero-meta { color: var(--muted); font-size: 13px; margin-bottom: 22px; }
+    .hero-meta strong { color: var(--gold); font-weight: 600; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 9px; }
+    .btn {
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .btn:hover { background: var(--surface-2); border-color: var(--line-strong); }
+    .btn.crimson {
+      background: linear-gradient(135deg, var(--red), #9b1824);
+      border-color: rgba(255, 110, 120, 0.5);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    section { padding: 62px 0; border-bottom: 1px solid var(--line); }
+    .sec-kicker { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--purple); margin-bottom: 4px; }
+    .sec-title { font-size: 22px; font-weight: 700; color: var(--gold); margin-bottom: 4px; }
+    .sec-sub { color: var(--muted); font-size: 13.5px; margin-bottom: 22px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .card {
+      padding: 18px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .card:hover { border-color: var(--line-strong); background: var(--surface-2); }
+    .card-head { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 14.5px; margin-bottom: 6px; color: #fff; }
+    .card-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--red-soft);
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(210, 47, 59, 0.14);
+      border: 1px solid rgba(210, 47, 59, 0.35);
+    }
+    .card p { color: var(--muted); font-size: 13px; }
+    .card code { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--gold); }
+
+    .gallery-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .gallery-tabs button {
+      height: 32px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .gallery-tabs button[aria-selected="true"] {
+      background: linear-gradient(135deg, var(--red), #9e1b26);
+      border-color: rgba(255, 110, 120, 0.45);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .stage-box {
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #0d0a11;
+      border: 1px solid var(--line);
+      cursor: zoom-in;
+    }
+    .stage-box img { width: 100%; max-height: 520px; object-fit: cover; display: block; }
+
+    .stage-foot {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .stage-foot b { font-size: 14px; color: #fff; margin-right: 8px; }
+    .stage-foot span { font-size: 13px; color: var(--muted); }
+    .stage-meta { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--gold); }
+
+    .linux-panel {
+      padding: 20px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .linux-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .distro {
+      padding: 15px;
+      border-radius: 10px;
+      background: rgba(10, 8, 14, 0.72);
+      border: 1px solid var(--line);
+    }
+    .distro-top { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 14px; margin-bottom: 8px; color: #fff; }
+    .distro-title { display: inline-flex; align-items: center; gap: 8px; }
+    .distro-title img { width: 18px; height: 18px; border-radius: 4px; image-rendering: pixelated; object-fit: contain; }
+    .distro-top span { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--gold); }
+    .code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--line);
+    }
+    .code-row code { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #e6d8ff; overflow-x: auto; }
+
+    .run-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .run-row code { font-family: 'JetBrains Mono', monospace; color: var(--gold); }
+
+    .of-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    footer { padding: 32px 0 42px; color: var(--muted); font-size: 12.5px; }
+    .foot-grid { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .foot-links { display: flex; gap: 18px; }
+    .foot-links a:hover { color: var(--gold); }
+
+    .lightbox {
+      position: fixed; inset: 0; z-index: 120;
+      display: none; place-items: center; padding: 24px;
+      background: rgba(5, 4, 8, 0.92); cursor: zoom-out;
+    }
+    .lightbox.open { display: grid; }
+    .lightbox img { max-width: 95vw; max-height: 88vh; border-radius: 12px; border: 1px solid var(--line-strong); }
+
+    @media (max-width: 900px) { .grid-3, .grid-2, .linux-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 680px) { nav.links { display: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-left">
+        <a class="brand" href="#top"><img src="assets/icon.png" alt=""><span>ZXLauncher</span></a>
+        <nav class="links" aria-label="Navegación principal">
+          <a href="#caracteristicas">Características</a>
+          <a href="#capturas">Capturas</a>
+          <a href="#compatibilidad">Compatibilidad</a>
+          <a href="#linux">OpenJDK Linux</a>
+        </nav>
+      </div>
+      <div class="nav-right">
+        <div class="dropdown" id="osDropdown">
+          <button class="btn-sm" type="button" aria-expanded="false" aria-haspopup="true">Sistemas ▾</button>
+          <div class="dropdown-menu" role="menu">
+            <a role="menuitem" href="https://adoptium.net/es/temurin/releases" target="_blank" rel="noopener">Windows · Temurin 21 <span>JRE/JDK</span></a>
+            <a role="menuitem" href="#linux">Linux · OpenJDK 21 <span>JRE/JDK</span></a>
+            <a role="menuitem" href="https://adoptium.net/es/temurin/releases" target="_blank" rel="noopener">macOS · Temurin 21 <span>JRE/JDK</span></a>
+          </div>
+        </div>
+        <a class="btn-sm crimson" href="https://github.com/KOCHIN-OPTI/ZKLAUNCHER-/releases/download/ZKLAUNCHER-BETA/ZXLauncher-2.0.0-beta.jar">Descargar</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-inner">
+        <div class="hero-tag">Blackstone Edition · v2.0.0 Beta</div>
+        <div class="hero-head">
+          <img src="assets/icon.png" alt="Icono ZXLauncher">
+          <h1>ZXLauncher 2.0</h1>
+        </div>
+        <p class="hero-sub">Launcher de Minecraft Java con instalaciones separadas, importación y exportación de modpacks, mods de Modrinth y modo Lite para PCs modestas.</p>
+        <p class="hero-meta">Compatible con <strong>Ely.by</strong> y modo offline · Windows, Linux y macOS.</p>
+        <div class="actions">
+          <a class="btn crimson" href="https://github.com/KOCHIN-OPTI/ZKLAUNCHER-/releases/download/ZKLAUNCHER-BETA/ZXLauncher-2.0.0-beta.jar">Descargar 2.0.0 Beta (.jar)</a>
+          <a class="btn" href="#capturas">Ver capturas</a>
+          <a class="btn" href="https://github.com/KOCHIN-OPTI/ZKLAUNCHER-">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="caracteristicas">
+      <div class="wrap">
+        <div class="sec-kicker">Novedades</div>
+        <h2 class="sec-title">Qué incluye la 2.0</h2>
+        <p class="sec-sub">Funciones principales organizadas en tarjetas sobrias.</p>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-head"><span class="card-num">01</span><span>Versiones a la izquierda</span></div>
+            <p>Cambia de instalación con un clic, viendo el icono del cargador y sus ajustes aislados.</p>
+          </article>
+          <article class="card">
+            <div class="card-head"><span class="card-num">02</span><span>Mods sin salir</span></div>
+            <p>Explora mods, texturas, shaders y modpacks de Modrinth o añade tus propios .jar.</p>
+          </article>
+          <article class="card">
+            <div class="card-head"><span class="card-num">03</span><span>Cargadores</span></div>
+            <p>Fabric, Quilt, Forge y NeoForge integrados; OptiFine mediante instalador oficial.</p>
+          </article>
+          <article class="card">
+            <div class="card-head"><span class="card-num">04</span><span>Cuentas y skins</span></div>
+            <p>Acceso con Ely.by para usar tu skin o en modo offline. Microsoft próximamente.</p>
+          </article>
+          <article class="card">
+            <div class="card-head"><span class="card-num">05</span><span>Modo Lite</span></div>
+            <p>Reduce animaciones y portadas pesadas para ahorrar recursos en equipos modestos.</p>
+          </article>
+          <article class="card">
+            <div class="card-head"><span class="card-num">06</span><span>Java automático</span></div>
+            <p>Descarga la versión de Java que requiere cada instalación de Minecraft.</p>
+          </article>
+        </div>
+
+        <div class="grid-2" style="margin-top: 14px;">
+          <article class="card">
+            <div class="card-head"><span class="card-num">07</span><span>Importar modpacks</span></div>
+            <p>Encima del <code>+</code> en el panel izquierdo tienes un botón nuevo: elige un <code>.mrpack</code> o un <code>.zip</code> de CurseForge para crear una instalación nueva y descargar sus mods automáticamente.</p>
+          </article>
+          <article class="card">
+            <div class="card-head"><span class="card-num">08</span><span>Exportar a .mrpack</span></div>
+            <p>Genera un <code>.mrpack</code> de la instalación elegida. Los mods que Modrinth reconoce van como enlace para descargarse al importar, y los demás se incluyen dentro del archivo junto con la configuración.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="capturas">
+      <div class="wrap">
+        <div class="sec-kicker">Galería</div>
+        <h2 class="sec-title">Capturas de ZXLauncher</h2>
+        <p class="sec-sub">Alterna entre pantallas de 2.0.0 o revisa la serie clásica 1.1.1.</p>
+
+        <div class="gallery-tabs" role="tablist" aria-label="Capturas">
+          <button role="tab" aria-selected="true" data-src="assets/captura-2.0-jugar.png" data-title="2.0 · Jugar" data-desc="Pantalla principal y botón de inicio.">2.0 · Jugar</button>
+          <button role="tab" aria-selected="false" data-src="assets/captura-2.0-instalaciones.png" data-title="2.0 · Instalaciones" data-desc="Perfiles separados por cargador.">2.0 · Instalaciones</button>
+          <button role="tab" aria-selected="false" data-src="assets/captura-2.0-mods.png" data-title="2.0 · Mods" data-desc="Gestor de Modrinth y .jar locales.">2.0 · Mods</button>
+          <button role="tab" aria-selected="false" data-src="assets/captura-2.0-cuentas.png" data-title="2.0 · Cuentas" data-desc="Perfiles Ely.by y offline.">2.0 · Cuentas</button>
+          <button role="tab" aria-selected="false" data-src="assets/captura-jugar.png" data-title="Clásico 1.x" data-desc="Referencia de la serie anterior.">Clásico 1.x</button>
+        </div>
+
+        <div class="stage-box" id="stageBox" title="Clic para ampliar">
+          <img id="stageImg" src="assets/captura-2.0-jugar.png" alt="Captura de ZXLauncher 2.0 en Jugar">
+        </div>
+
+        <div class="stage-foot">
+          <div><b id="stageTitle">2.0 · Jugar</b><span id="stageDesc">Pantalla principal y botón de inicio.</span></div>
+          <div class="stage-meta">
+            <a href="https://github.com/KOCHIN-OPTI/ZKLAUNCHER-/releases/download/ZKLAUNCHER/zxlauncher-1.1.1-stable.jar">1.1.1 estable (.jar) →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compatibilidad">
+      <div class="wrap">
+        <div class="sec-kicker">Compatibilidad</div>
+        <h2 class="sec-title">OptiFine, Ely.by y Java</h2>
+        <p class="sec-sub">Accesos directos para ejecutar ZXLauncher en Windows, Linux y macOS.</p>
+
+        <div class="linux-panel">
+          <div class="linux-grid">
+            <div class="distro">
+              <div class="distro-top">
+                <span class="distro-title"><img src="https://raw.githubusercontent.com/KOCHIN-OPTI/ZKLAUNCHER-/main/icons/instances/optifine-icon.png" alt="OptiFine">OptiFine</span>
+                <span>Instalador</span>
+              </div>
+              <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Descarga el instalador oficial de OptiFine para tu versión.</p>
+              <div class="of-actions">
+                <a class="btn-sm crimson" href="https://optifine.net/downloads" target="_blank" rel="noopener">Descargar OptiFine</a>
+              </div>
+            </div>
+
+            <div class="distro">
+              <div class="distro-top">
+                <span class="distro-title"><img src="https://raw.githubusercontent.com/KOCHIN-OPTI/ZKLAUNCHER-/main/icons/session/ely.by_icon.png" alt="Ely.by">Ely.by</span>
+                <span>Skins &amp; Auth</span>
+              </div>
+              <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Usa tu cuenta Ely.by para conservar skin o cambia a modo offline.</p>
+              <div class="of-actions">
+                <a class="btn-sm" href="https://ely.by" target="_blank" rel="noopener">Abrir Ely.by</a>
+              </div>
+            </div>
+
+            <div class="distro">
+              <div class="distro-top">
+                <span class="distro-title">Java 21</span>
+                <span>JRE / JDK</span>
+              </div>
+              <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Necesario para ejecutar el <code>.jar</code> (OpenJDK en Linux abajo).</p>
+              <div class="of-actions">
+                <a class="btn-sm" href="https://adoptium.net/es/temurin/releases" target="_blank" rel="noopener">Adoptium</a>
+                <a class="btn-sm" href="#linux">OpenJDK Linux</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="linux">
+      <div class="wrap">
+        <div class="sec-kicker">Requisitos · Linux</div>
+        <h2 class="sec-title">OpenJDK 21 en Linux</h2>
+        <p class="sec-sub">Instala OpenJDK 21 para ejecutar <code>ZXLauncher-2.0.0-beta.jar</code>.</p>
+
+        <div class="linux-panel">
+          <div class="linux-grid">
+            <div class="distro">
+              <div class="distro-top">Arch <span>OpenJDK 21</span></div>
+              <div class="code-row">
+                <code>sudo pacman -S jdk21-openjdk</code>
+                <button class="btn-sm" type="button" data-copy="sudo pacman -S jdk21-openjdk">Copiar</button>
+              </div>
+            </div>
+            <div class="distro">
+              <div class="distro-top">Fedora <span>OpenJDK 21</span></div>
+              <div class="code-row">
+                <code>sudo dnf install java-21-openjdk-devel</code>
+                <button class="btn-sm" type="button" data-copy="sudo dnf install java-21-openjdk-devel">Copiar</button>
+              </div>
+            </div>
+            <div class="distro">
+              <div class="distro-top">Debian / Ubuntu <span>OpenJDK 21</span></div>
+              <div class="code-row">
+                <code>sudo apt install -y openjdk-21-jdk</code>
+                <button class="btn-sm" type="button" data-copy="sudo apt install -y openjdk-21-jdk">Copiar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="run-row">
+            <span>Inicio en terminal: <code>java -jar ZXLauncher-2.0.0-beta.jar</code> · Comprueba con <code>java -version</code>.</span>
+            <button class="btn-sm" type="button" data-copy="java -jar ZXLauncher-2.0.0-beta.jar">Copiar comando</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-grid">
+      <p>Proyecto no oficial, sin afiliación con Mojang ni Microsoft. Minecraft es marca de Mojang Synergies AB. © 2026–2027</p>
+      <div class="foot-links">
+        <a href="https://optifine.net/downloads" target="_blank" rel="noopener">OptiFine</a>
+        <a href="https://github.com/KOCHIN-OPTI/ZKLAUNCHER-">GitHub</a>
+        <a href="https://www.tiktok.com/@vcg7497">TikTok</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <img id="lbImg" src="" alt="Vista ampliada">
+  </div>
+
+  <script>
+    const tabs = [...document.querySelectorAll('.gallery-tabs button')];
+    const stageImg = document.getElementById('stageImg');
+    const stageTitle = document.getElementById('stageTitle');
+    const stageDesc = document.getElementById('stageDesc');
+
+    function selectShot(index) {
+      const btn = tabs[index];
+      if (!btn) return;
+      tabs.forEach(t => t.setAttribute('aria-selected', String(t === btn)));
+      stageImg.src = btn.dataset.src;
+      stageTitle.textContent = btn.dataset.title;
+      stageDesc.textContent = btn.dataset.desc;
+    }
+
+    tabs.forEach((btn, idx) => btn.addEventListener('click', () => selectShot(idx)));
+
+    const dropdown = document.getElementById('osDropdown');
+    const dropBtn = dropdown.querySelector('button');
+    dropBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = dropdown.classList.toggle('open');
+      dropBtn.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', () => {
+      dropdown.classList.remove('open');
+      dropBtn.setAttribute('aria-expanded', 'false');
+    });
+
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    document.getElementById('stageBox').addEventListener('click', () => {
+      lbImg.src = stageImg.src;
+      lb.classList.add('open');
+      lb.setAttribute('aria-hidden', 'false');
+    });
+    lb.addEventListener('click', () => {
+      lb.classList.remove('open');
+      lb.setAttribute('aria-hidden', 'true');
+    });
+
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const prev = btn.textContent;
+        try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = 'Copiado'; }
+        catch { btn.textContent = 'Manual'; }
+        setTimeout(() => { btn.textContent = prev; }, 1500);
+      });
+    });
+  </script>
+</body>
+</html>
